@@ -9,7 +9,7 @@ const stats = [
   { value: 6, suffix: "+", label: "Years Experience" },
 ];
 
-// Journals named in our published work on this site
+// Journals named in our published or accepted work on this site
 const journals = [
   "Journal of Reinforced Plastics and Composites",
   "Canadian Geotechnical Journal",
@@ -17,6 +17,7 @@ const journals = [
   "Odontology (Springer)",
   "Materials Today Communications",
   "Sustainable Concrete",
+  "Interpersona: An International Journal (Accepted for Publication)",
 ];
 
 const Counter: React.FC<{ value: number; suffix: string }> = ({ value, suffix }) => {
