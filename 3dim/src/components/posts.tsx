@@ -1,5 +1,5 @@
 import React from "react";
-import { ArrowUpRight, FileText } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import HorizontalScroller from "./HorizontalScroller.tsx";
 import SectionHeader from "./SectionHeader.tsx";
 
@@ -9,52 +9,9 @@ interface Post {
   image?: string;
   journal?: string;
   link?: string;
-  status?: string;
-  authors?: string;
-  acceptanceDate?: string;
-  journalLink?: string;
-  document?: string;
-  screenshots?: {
-    src: string;
-    alt: string;
-    caption: string;
-    width: number;
-    height: number;
-  }[];
 }
 
 const posts: Post[] = [
-  {
-    title: "Advancing Bilingual, Privacy-Aware AI for Contextualised Mental Health Support",
-    journal: "Interpersona: An International Journal (ISSN: 1981-6472)",
-    status: "Accepted for Publication",
-    content: `We are pleased to share the acceptance of our research paper titled “LLaMA-BiCMHS: Bilingual, Privacy-Aware Large Language Model Framework for Contextualised Mental Health Support” for publication in Interpersona: An International Journal (ISSN: 1981-6472).
-
-This research explores the intersection of artificial intelligence, large language models, bilingual communication, privacy-aware technologies, and contextualised mental health support, reflecting our commitment to advancing responsible AI research with meaningful societal applications.
-
-The study presents LLaMA-BiCMHS, a proposed bilingual and privacy-aware large language model framework designed to support contextualised mental health support.`,
-    authors: "Ahmed Waqar Rao, Huzaifa Azam, Shahab Uddin, Puspanathan Doraisingam, Yeo Kim Teng, Amares Singh.",
-    acceptanceDate: "2026-11-30",
-    link: "https://lnkd.in/p/gfJzd8i7",
-    journalLink: "https://ojs.interpersonajournal.com/index.php/ojs/index",
-    document: "/Documents/INTERPERSONA%202425.pdf",
-    screenshots: [
-      {
-        src: "/Images/interpersona-acceptance-letter.jpeg",
-        alt: "Interpersona acceptance letter for LLaMA-BiCMHS, dated 30 November 2026, naming all six authors.",
-        caption: "Acceptance letter",
-        width: 852,
-        height: 904,
-      },
-      {
-        src: "/Images/interpersona-editorial-decision.jpeg",
-        alt: "Interpersona editorial decision email confirming that LLaMA-BiCMHS has been accepted for publication following peer review and editorial evaluation.",
-        caption: "Editorial decision email",
-        width: 1125,
-        height: 1347,
-      },
-    ],
-  },
   {
     title: "Recent advances in chitosan-based active composites for sustainable food packaging and preservation",
     journal: "Journal of Reinforced Plastics and Composites",
@@ -187,38 +144,20 @@ const Posts: React.FC = () => (
       <article
         key={i}
         data-card
-        className={`card-premium snap-start shrink-0 w-[var(--card-w)] ${post.image || post.screenshots ? "" : "md:w-[calc(var(--card-w)*0.6)]"} p-5 md:p-4 lg:p-5 flex flex-col text-left`}
+        className={`card-premium snap-start shrink-0 w-[var(--card-w)] ${post.image ? "" : "md:w-[calc(var(--card-w)*0.6)]"} p-5 md:p-4 lg:p-5 flex flex-col text-left`}
       >
         {/* Cards with a paper cover: text beside the image on tablet/desktop, so the card stays short */}
-        <div className={post.image || post.screenshots ? "md:grid md:grid-cols-[1fr_1.05fr] md:gap-5 flex-1" : "flex-1"}>
-          <div className="min-w-0">
-            {post.status && (
-              <p className="mb-2 inline-flex rounded-full border border-primary-200 bg-primary-50 px-3 py-1 text-xs font-semibold text-primary-800">
-                {post.status}
-              </p>
-            )}
+        <div className={post.image ? "md:grid md:grid-cols-[1fr_1.05fr] md:gap-5 flex-1" : "flex-1"}>
+          <div>
             <h3 className="text-base md:text-[15px] font-bold text-neutral-900 mb-1.5 leading-snug">
               {post.title.replace(/^#\s*/, "").trim()}
             </h3>
             {post.journal && (
-              <p className="text-xs font-semibold text-primary-700 mb-1.5">{post.status ? "Journal" : "Publication"}: {post.journal}</p>
+              <p className="text-xs font-semibold text-primary-700 mb-1.5">Publication: {post.journal}</p>
             )}
             <p className="text-sm md:text-[13.5px] md:leading-[1.55] text-neutral-600 leading-relaxed whitespace-pre-line">
               {post.content}
             </p>
-            {post.authors && (
-              <p className="mt-3 text-xs leading-relaxed text-neutral-600">
-                <span className="font-semibold text-neutral-900">Authors: </span>{post.authors}
-              </p>
-            )}
-            {post.acceptanceDate && (
-              <p className="mt-2 text-xs leading-relaxed text-neutral-600">
-                <span className="font-semibold text-neutral-900">Acceptance Date: </span>
-                <time dateTime={post.acceptanceDate}>
-                  {new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${post.acceptanceDate}T00:00:00Z`))}
-                </time>
-              </p>
-            )}
           </div>
           {post.image && (
             <a
@@ -238,47 +177,7 @@ const Posts: React.FC = () => (
               />
             </a>
           )}
-          {post.screenshots && (
-            <div className="mt-4 md:mt-0 grid gap-3 content-start">
-              {post.screenshots.map((screenshot) => (
-                <figure key={screenshot.src} className="min-w-0">
-                  <a
-                    href={screenshot.src}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`Open full-size ${screenshot.caption.toLowerCase()} for LLaMA-BiCMHS (opens in a new tab)`}
-                    className="block rounded-lg border border-neutral-200 bg-white overflow-hidden transition-shadow duration-200 hover:shadow-md"
-                  >
-                    <img
-                      src={screenshot.src}
-                      alt={screenshot.alt}
-                      loading="lazy"
-                      width={screenshot.width}
-                      height={screenshot.height}
-                      className="w-full h-auto md:h-56 object-contain"
-                    />
-                  </a>
-                  <figcaption className="mt-1.5 text-xs leading-relaxed text-neutral-600">
-                    {screenshot.caption} · Open image for full size
-                  </figcaption>
-                </figure>
-              ))}
-            </div>
-          )}
         </div>
-        {post.document && (
-          <a
-            href={post.document}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-4 inline-flex items-center justify-center gap-2 self-start rounded-lg border border-primary-200 bg-primary-50 px-3 py-2 min-h-11 text-sm font-semibold text-primary-800 hover:bg-primary-100 transition-colors duration-200"
-          >
-            <FileText className="w-4 h-4 shrink-0" aria-hidden="true" />
-            Official Acceptance Letter (PDF)
-            <ArrowUpRight className="w-4 h-4 shrink-0" aria-hidden="true" />
-          </a>
-        )}
-        <div className="flex flex-wrap items-center gap-x-5">
         {post.link && (
           <a
             href={post.link}
@@ -286,20 +185,9 @@ const Posts: React.FC = () => (
             rel="noopener noreferrer"
             className="mt-2 inline-flex items-center gap-1 min-h-11 md:min-h-8 text-sm font-semibold text-primary-700 hover:text-primary-800"
           >
-            {post.status ? "LinkedIn Reference" : "Read More"} <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+            Read More <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
           </a>
         )}
-        {post.journalLink && (
-          <a
-            href={post.journalLink}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-2 inline-flex items-center gap-1 min-h-11 text-sm font-semibold text-primary-700 hover:text-primary-800"
-          >
-            Journal Website <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-          </a>
-        )}
-        </div>
       </article>
     ))}
   </HorizontalScroller>
