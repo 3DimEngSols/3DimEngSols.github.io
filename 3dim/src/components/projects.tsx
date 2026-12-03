@@ -15,6 +15,14 @@ interface Project {
 const projects: Project[] = [
   {
     title:
+      "LLaMA-BiCMHS: Bilingual, Privacy-Aware Mental Health Support – Accepted for Publication in Interpersona",
+    description:
+      "A proposed bilingual and privacy-aware large language model framework for contextualised mental health support, bringing together responsible AI, bilingual communication and privacy-aware technologies for meaningful societal applications.",
+    icon: <Bot className="w-6 h-6 text-primary-600" />,
+    link: "https://lnkd.in/p/gfJzd8i7",
+  },
+  {
+    title:
       "Chitosan-Based Active Composites for Sustainable Food Packaging – Published in Journal of Reinforced Plastics and Composites",
     description:
       "A review of how biopolymer blending, chemical cross-linking and bioactive fillers improve the strength, barrier and antimicrobial performance of chitosan packaging, and what still stands in the way of industrial adoption.",
