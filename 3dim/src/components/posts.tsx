@@ -13,6 +13,18 @@ interface Post {
 
 const posts: Post[] = [
   {
+    title: "Advancing Bilingual, Privacy-Aware AI for Contextualised Mental Health Support",
+    content: `Our paper “LLaMA-BiCMHS: Bilingual, Privacy-Aware Large Language Model Framework for Contextualised Mental Health Support” has been accepted for publication in Interpersona: An International Journal (ISSN: 1981-6472).
+
+The proposed framework brings together bilingual communication, privacy-aware technologies and large language models for contextualised mental health support, reflecting our commitment to responsible AI research with meaningful societal applications.
+
+Authors: Ahmed Waqar Rao, Huzaifa Azam, Shahab Uddin, Puspanathan Doraisingam, Yeo Kim Teng, Amares Singh.
+Acceptance Date: 30 November 2026
+Status: Accepted for Publication`,
+    image: "/Images/interpersona-acceptance-letter.jpeg",
+    link: "https://lnkd.in/p/gfJzd8i7",
+  },
+  {
     title: "Recent advances in chitosan-based active composites for sustainable food packaging and preservation",
     journal: "Journal of Reinforced Plastics and Composites",
     content: `This review examines how chitosan-based packaging can progress toward practical industrial use. It covers biopolymer blending, chemical cross-linking and bioactive fillers, and how these strategies affect mechanical strength, barrier properties and antimicrobial performance for preserving produce, meat and seafood.
